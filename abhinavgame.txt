@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Guess The Flag</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: #fff;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    .game-box {
+        max-width: 400px;
+        margin: 50px auto;
+        background: #ffffff;
+        color: #000;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        margin-bottom: 15px;
+    }
+
+    img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 2px solid #ddd;
+    }
+
+    .options button {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background: #2a5298;
+        color: white;
+    }
+
+    .options button:hover {
+        background: #1e3c72;
+    }
+
+    .result {
+        font-size: 18px;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    .score {
+        margin-top: 10px;
+        font-size: 16px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="game-box">
+    <h1>Guess the Flag 🇺🇳</h1>
+    <img id="flag" src="" alt="Flag">
+    
+    <div class="options">
+        <button onclick="checkAnswer(this)"></button>
+        <button onclick="checkAnswer(this)"></button>
+        <button onclick="checkAnswer(this)"></button>
+        <button onclick="checkAnswer(this)"></button>
+    </div>
+
+    <div class="result" id="result"></div>
+    <div class="score">Score: <span id="score">0</span></div>
+</div>
+
+<script>
+    const countries = [
+        {
+            name: "India",
+            flag: "https://flagcdn.com/w320/in.png"
+        },
+        {
+            name: "United States",
+            flag: "https://flagcdn.com/w320/us.png"
+        },
+        {
+            name: "Japan",
+            flag: "https://flagcdn.com/w320/jp.png"
+        },
+        {
+            name: "France",
+            flag: "https://flagcdn.com/w320/fr.png"
+        },
+        {
+            name: "Brazil",
+            flag: "https://flagcdn.com/w320/br.png"
+        }
+    ];
+
+    let correctAnswer = "";
+    let score = 0;
+
+    function loadQuestion() {
+        const randomCountry = countries[Math.floor(Math.random() * countries.length)];
+        correctAnswer = randomCountry.name;
+
+        document.getElementById("flag").src = randomCountry.flag;
+        document.getElementById("result").textContent = "";
+
+        const options = document.querySelectorAll(".options button");
+        const shuffled = [...countries]
+            .sort(() => 0.5 - Math.random())
+            .slice(0, 4);
+
+        if (!shuffled.some(c => c.name === correctAnswer)) {
+            shuffled[0] = randomCountry;
+        }
+
+        options.forEach((btn, i) => {
+            btn.textContent = shuffled[i].name;
+        });
+    }
+
+    function checkAnswer(button) {
+        if (button.textContent === correctAnswer) {
+            document.getElementById("result").textContent = "✅ Correct!";
+            score++;
+        } else {
+            document.getElementById("result").textContent = "❌ Wrong! Correct: " + correctAnswer;
+        }
+        document.getElementById("score").textContent = score;
+
+        setTimeout(loadQuestion, 1000);
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
